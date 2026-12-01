@@ -1,0 +1,40 @@
+# Python and native build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+*.so
+*.dylib
+*.hip
+*_hip.*
+
+# Generated models, evaluation outputs, and local experiments
+checkpoints/
+outputs/
+results/
+logs/
+tmp/
+.fhe_work/
+FHE_LLM/
+*.log
+*.status
+*.pid
+*.nsys-rep
+*.sqlite
+*.sqlite3
+
+# Internal development notes and publication sources
+.superpowers/
+docs/superpowers/
+*HANDOFF*.md
+*PROGRESS*.md
+KICKOFF*.md
+reboot_diagnosis*.md
+/WhiteMamba_AAAI27/
+*.aux
+*.fdb_latexmk
+*.fls
+*.toc
+*_figure.tex

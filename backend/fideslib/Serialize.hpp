@@ -1,0 +1,35 @@
+#ifndef SERIALIZE_HPP
+#define SERIALIZE_HPP
+
+#include <string>
+
+#include "Definitions.hpp"
+#include "PublicKey.hpp"
+#include "PrivateKey.hpp"
+
+namespace fideslib {
+    enum SerType {
+        BINARY = 0,
+        JSON   = 1
+    };
+}
+
+namespace fideslib::Serial {
+
+    bool SerializeToFile(const std::string& filename, const fideslib::CryptoContext<fideslib::DCRTPoly>& obj, const SerType& sertype);
+    bool SerializeToFile(const std::string& filename, const fideslib::PublicKey<fideslib::DCRTPoly>& obj, const SerType& sertype);
+    bool SerializeToFile(const std::string& filename, const fideslib::PrivateKey<fideslib::DCRTPoly>& obj, const SerType& sertype);
+
+    bool DeserializeFromFile(const std::string& filename, fideslib::CryptoContext<fideslib::DCRTPoly>& obj, const SerType& sertype);
+    bool DeserializeFromFile(const std::string& filename, fideslib::PublicKey<fideslib::DCRTPoly>& obj, const SerType& sertype);
+    bool DeserializeFromFile(const std::string& filename, fideslib::PrivateKey<fideslib::DCRTPoly>& obj, const SerType& sertype);
+
+    // [wavefront] ciphertext transport between pipeline-stage processes
+    bool SerializeToFile(const std::string& filename, fideslib::Ciphertext<fideslib::DCRTPoly>& ct,
+                         fideslib::CryptoContext<fideslib::DCRTPoly>& ccApi,
+                         const fideslib::PublicKey<fideslib::DCRTPoly>& pk, const SerType& sertype);
+    bool DeserializeFromFile(const std::string& filename, fideslib::Ciphertext<fideslib::DCRTPoly>& obj,
+                             const fideslib::CryptoContext<fideslib::DCRTPoly>& ccApi, const SerType& sertype);
+}
+
+#endif // SERIALIZE_HPP
